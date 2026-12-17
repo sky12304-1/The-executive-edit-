@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171714">
+<title>The Executive Edit — Sales Command Center</title>
+<style>
+:root{--bg:#171714;--panel:#22221e;--panel2:#292922;--line:#3b3a31;--text:#f3efe5;--muted:#aaa696;--gold:#c8ad78;--gold2:#e2cfaa;--green:#9dbb9c;--red:#d48c82;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#393326 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1200px;margin:auto;padding:28px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold2)}.brand strong{display:block;color:var(--text);font-family:Georgia,serif;font-size:25px;letter-spacing:.08em;font-weight:500;margin-top:7px}.date{color:var(--muted);font-size:12px;text-align:right}.hero{padding:30px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(31px,5vw,48px)/1.08 Georgia,serif;margin:10px 0 8px}.sub{color:var(--muted);font-size:14px;max-width:650px;line-height:1.6}.nav{display:flex;gap:8px;overflow:auto;padding:5px 0 18px}.nav button,.btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 15px;border-radius:999px;font-size:12px;white-space:nowrap}.nav button.active{background:var(--gold);color:#211e17;border-color:var(--gold);font-weight:700}.btn.primary{background:var(--gold);color:#211e17;border-color:var(--gold);font-weight:700}.btn.danger{color:var(--red);border-color:#71463f}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px}.metric .label{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.metric .value{font:500 30px Georgia,serif;margin-top:10px}.metric .hint{font-size:11px;color:var(--muted);margin-top:6px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.sectionhead h2{font:500 23px Georgia,serif;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:5px 0 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.panel h3{font:500 19px Georgia,serif;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}input,select{width:100%;background:#171714;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}td strong{font-weight:600}.empty{color:var(--muted);font-size:13px;padding:20px 0}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:10px;color:var(--gold2)}.positive{color:var(--green)}.negative{color:var(--red)}.barrow{display:grid;grid-template-columns:110px 1fr 42px;align-items:center;gap:10px;margin:13px 0;font-size:12px;color:var(--muted)}.bar{height:7px;background:#414036;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:20px}.hidden{display:none!important}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.commission-table{margin-top:12px}.footer{margin-top:35px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.shell{padding:20px 14px 45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.metric{padding:15px}.metric .value{font-size:26px}.top{align-items:flex-start}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:24px 0 20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">The <strong>Executive Edit</strong></div><div class="date" id="todayLabel"></div></header>
+<section class="hero"><div class="eyebrow">Personal performance · Sales command center</div><h1>Own your numbers.</h1><div class="sub">A private space to track the work, measure your conversion, and see what your sales are earning. Your entries stay in this browser on this device.</div></section>
+<nav class="nav">
+<button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily activity</button><button data-tab="deals">Deals & commission</button><button data-tab="analytics">Analytics</button>
+</nav>
+
+<section id="overview" class="tab">
+<div class="grid">
+<div class="metric"><div class="label">Appointments ran</div><div class="value" id="mAppointments">0</div><div class="hint">All logged days</div></div>
+<div class="metric"><div class="label">Demos completed</div><div class="value" id="mDemos">0</div><div class="hint">Completed presentations</div></div>
+<div class="metric"><div class="label">Sales</div><div class="value" id="mSales">0</div><div class="hint">Deals recorded in daily activity</div></div>
+<div class="metric"><div class="label">Close rate</div><div class="value" id="mClose">—</div><div class="hint">Sales ÷ demos</div></div>
+<div class="metric"><div class="label">Sold volume</div><div class="value" id="mVolume">$0</div><div class="hint">Active deals only</div></div>
+<div class="metric"><div class="label">Projected commission</div><div class="value" id="mCommission">$0</div><div class="hint">Based on active deal entries</div></div>
+<div class="metric"><div class="label">Overall conversion</div><div class="value" id="mConversion">—</div><div class="hint">Sales ÷ appointments</div></div>
+<div class="metric"><div class="label">Cancellations</div><div class="value" id="mCancels">0</div><div class="hint">Logged appointment cancellations</div></div>
+</div>
+<div class="two">
+<div class="panel" style="margin-top:12px"><h3>Performance snapshot</h3><p class="muted">Your core activity at a glance.</p><div id="snapshotBars"></div></div>
+<div class="panel" style="margin-top:12px"><h3>Commission tiers</h3><p class="muted">Select the sold-at tier on each deal to calculate commission on its final contract price.</p>
+<table class="commission-table"><thead><tr><th>Sold at</th><th>Commission</th></tr></thead><tbody><tr><td>4.5%</td><td>10%</td></tr><tr><td>9.5%</td><td>7.5%</td></tr><tr><td>14.5%</td><td>3.5%</td></tr><tr><td>19.5%</td><td>1%</td></tr></tbody></table>
+</div></div>
+</section>
+
+<section id="daily" class="tab hidden">
+<div class="sectionhead"><div><h2>Daily activity</h2><p>Log your appointment outcomes for each workday.</p></div></div>
+<div class="panel">
+<h3 id="dailyFormTitle">Add a day</h3>
+<form id="dailyForm" class="formgrid">
+<div class="field"><label for="dDate">Date</label><input id="dDate" type="date" required></div>
+<div class="field"><label for="dAppointments">Appointments ran</label><input id="dAppointments" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label for="dDemos">Demos completed</label><input id="dDemos" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label for="dNoSales">Demo no sales</label><input id="dNoSales" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label for="dSales">Sales</label><input id="dSales" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label for="dCancels">Cancellations</label><input id="dCancels" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label for="dReschedules">Reschedules</label><input id="dReschedules" type="number" min="0" step="1" value="0" required></div>
+<div class="field"><label for="dNoShows">No-shows</label><input id="dNoShows" type="number" min="0" step="1" value="0" required></div>
+<div class="field full"><div class="actions"><button class="btn primary" type="submit">Save daily numbers</button><button class="btn" type="button" id="resetDaily">Clear form</button></div></div>
+</form>
+<p class="note">Tip: For consistent rates, count a completed demo in “Demos completed,” then record its result as either a sale or demo no sale. Reschedules and no-shows are tracked separately.</p>
+</div>
+<div class="panel" style="margin-top:12px"><h3>Daily log</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Ran</th><th>Demos</th><th>No sale</th><th>Sales</th><th>Cancels</th><th>Resched.</th><th>No-show</th><th></th></tr></thead><tbody id="dailyRows"></tbody></table></div><div id="dailyEmpty" class="empty">No daily activity yet. Add your first day above.</div></div>
+</section>
+
+<section id="deals" class="tab hidden">
+<div class="sectionhead"><div><h2>Deals & commission</h2><p>Record each sale and calculate commission automatically.</p></div></div>
+<div class="panel">
+<h3 id="dealFormTitle">Add a sale</h3>
+<form id="dealForm" class="formgrid">
+<div class="field"><label for="dealDate">Sale date</label><input id="dealDate" type="date" required></div>
+<div class="field"><label for="dealName">Customer / deal label</label><input id="dealName" type="text" placeholder="Customer name or short label" required></div>
+<div class="field"><label for="dealPrice">Final sold contract price ($)</label><input id="dealPrice" type="number" min="0" step="0.01" placeholder="40000" required></div>
+<div class="field"><label for="dealTier">Sold-at tier</label><select id="dealTier" required><option value="4.5">4.5% sold at · 10% commission</option><option value="9.5">9.5% sold at · 7.5% commission</option><option value="14.5">14.5% sold at · 3.5% commission</option><option value="19.5">19.5% sold at · 1% commission</option></select></div>
+<div class="field"><label for="dealStatus">Deal status</label><select id="dealStatus"><option value="active">Active / not cancelled</option><option value="cancelled">Cancelled</option></select></div>
+<div class="field full"><div class="muted" id="commissionPreview">Estimated commission: $0.00</div><div class="actions"><button class="btn primary" type="submit">Save sale</button><button class="btn" type="button" id="resetDeal">Clear form</button></div></div>
+</form>
+<p class="note">Commission is calculated as final sold contract price × the commission rate tied to the selected sold-at tier. Cancelled deals remain in the log but are excluded from active sold volume and projected commission. Confirm your official pay statement for final payroll amounts.</p>
+</div>
+<div class="panel" style="margin-top:12px"><h3>Deal log</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Deal</th><th>Final price</th><th>Sold at</th><th>Rate</th><th>Commission</th><th>Status</th><th></th></tr></thead><tbody id="dealRows"></tbody></table></div><div id="dealEmpty" class="empty">No deals yet. Add your first sale above.</div></div>
+</section>
+
+<section id="analytics" class="tab hidden">
+<div class="sectionhead"><div><h2>Analytics</h2><p>All-time totals from the activity and deal logs you enter.</p></div></div>
+<div class="grid">
+<div class="metric"><div class="label">Demo rate</div><div class="value" id="aDemoRate">—</div><div class="hint">Demos ÷ appointments ran</div></div>
+<div class="metric"><div class="label">No-sale rate</div><div class="value" id="aNoSaleRate">—</div><div class="hint">Demo no sales ÷ demos</div></div>
+<div class="metric"><div class="label">Average deal</div><div class="value" id="aAvgDeal">$0</div><div class="hint">Active sold volume ÷ active deals</div></div>
+<div class="metric"><div class="label">Avg. commission / sale</div><div class="value" id="aAvgCommission">$0</div><div class="hint">Projected commission ÷ active deals</div></div>
+</div>
+<div class="panel" style="margin-top:12px"><h3>Sales by sold-at tier</h3><div id="tierBreakdown"></div></div>
+<div class="panel" style="margin-top:12px"><h3>Data & privacy</h3><p class="muted">Your entries are stored locally in this browser using device storage. They do not automatically sync to another device or to GitHub. Clearing browser data may erase them, so use the export button for a backup.</p><div class="actions"><button class="btn" id="exportData">Export backup (JSON)</button><button class="btn danger" id="clearData">Delete all tracker data</button></div><p class="note">Export creates a backup file of your tracker entries. Import is not included in this first version.</p></div>
+</section>
+<footer class="footer"><span>THE EXECUTIVE EDIT · SALES COMMAND CENTER</span><span>PRIVATE · DEVICE-ONLY STORAGE</span></footer>
+</div>
+<script>
+const STORAGE_KEY='executiveEditSales_v1';
+const rates={'4.5':.10,'9.5':.075,'14.5':.035,'19.5':.01};
+let state={days:[],deals:[]}, editingDay=null, editingDeal=null;
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n||0);
+const money2=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0);
+const pct=(a,b)=>b?`${(a/b*100).toFixed(1)}%`:'—';
+const today=new Date().toISOString().slice(0,10);
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+$('dDate').value=today;$('dealDate').value=today;
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state={days:Array.isArray(x.days)?x.days:[],deals:Array.isArray(x.deals)?x.deals:[]}}catch(e){state={days:[],deals:[]}}}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));render()}
+function totals(){const t={appointments:0,demos:0,noSales:0,sales:0,cancels:0,reschedules:0,noShows:0};state.days.forEach(d=>Object.keys(t).forEach(k=>t[k]+=Number(d[k]||0)));const active=state.deals.filter(d=>d.status==='active');const volume=active.reduce((s,d)=>s+Number(d.price||0),0);const commission=active.reduce((s,d)=>s+Number(d.price||0)*rates[d.tier],0);return {...t,activeDeals:active.length,volume,commission,dealCount:state.deals.length}}
+function render(){const t=totals();$('mAppointments').textContent=t.appointments;$('mDemos').textContent=t.demos;$('mSales').textContent=t.sales;$('mClose').textContent=pct(t.sales,t.demos);$('mVolume').textContent=money(t.volume);$('mCommission').textContent=money(t.commission);$('mConversion').textContent=pct(t.sales,t.appointments);$('mCancels').textContent=t.cancels;
+const bars=[['Demo rate',t.demos,t.appointments],['Close rate',t.sales,t.demos],['Overall conversion',t.sales,t.appointments],['No-sale rate',t.noSales,t.demos]];$('snapshotBars').innerHTML=bars.map(([n,a,b])=>`<div class="barrow"><span>${n}</span><div class="bar"><i style="width:${b?Math.min(100,a/b*100):0}%"></i></div><b>${pct(a,b)}</b></div>`).join('');
+$('dailyRows').innerHTML=state.days.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(d=>`<tr><td>${d.date}</td><td>${d.appointments}</td><td>${d.demos}</td><td>${d.noSales}</td><td>${d.sales}</td><td>${d.cancels}</td><td>${d.reschedules}</td><td>${d.noShows}</td><td><button class="btn" onclick="editDay('${d.id}')">Edit</button> <button class="btn danger" onclick="deleteDay('${d.id}')">×</button></td></tr>`).join('');$('dailyEmpty').classList.toggle('hidden',state.days.length>0);
+$('dealRows').innerHTML=state.deals.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(d=>{const c=Number(d.price)*rates[d.tier];return `<tr><td>${d.date}</td><td><strong>${escapeHtml(d.name)}</strong></td><td>${money2(d.price)}</td><td>${d.tier}%</td><td>${(rates[d.tier]*100).toFixed(1)}%</td><td>${money2(c)}</td><td><span class="pill ${d.status==='active'?'positive':'negative'}">${d.status}</span></td><td><button class="btn" onclick="editDeal('${d.id}')">Edit</button> <button class="btn danger" onclick="deleteDeal('${d.id}')">×</button></td></tr>`}).join('');$('dealEmpty').classList.toggle('hidden',state.deals.length>0);
+$('aDemoRate').textContent=pct(t.demos,t.appointments);$('aNoSaleRate').textContent=pct(t.noSales,t.demos);$('aAvgDeal').textContent=money(t.activeDeals?t.volume/t.activeDeals:0);$('aAvgCommission').textContent=money(t.activeDeals?t.commission/t.activeDeals:0);
+$('tierBreakdown').innerHTML=Object.keys(rates).map(k=>{const ds=state.deals.filter(d=>d.status==='active'&&d.tier===k);const v=ds.reduce((s,d)=>s+Number(d.price),0);return `<div class="barrow"><span>${k}% sold at</span><div class="bar"><i style="width:${t.volume?Math.min(100,v/t.volume*100):0}%"></i></div><b>${ds.length} · ${money(v)}</b></div>`}).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetDay(){editingDay=null;$('dailyForm').reset();$('dDate').value=today;$('dailyFormTitle').textContent='Add a day'}
+function resetDeal(){editingDeal=null;$('dealForm').reset();$('dealDate').value=today;$('dealTier').value='4.5';$('dealStatus').value='active';$('dealFormTitle').textContent='Add a sale';preview()}
+$('dailyForm').addEventListener('submit',e=>{e.preventDefault();const d={id:editingDay||crypto.randomUUID(),date:$('dDate').value,appointments:+$('dAppointments').value,demos:+$('dDemos').value,noSales:+$('dNoSales').value,sales:+$('dSales').value,cancels:+$('dCancels').value,reschedules:+$('dReschedules').value,noShows:+$('dNoShows').value};if(d.demos>d.appointments){alert('Demos completed should not exceed appointments ran.');return}if(d.noSales+d.sales>d.demos){alert('Demo no sales plus sales should not exceed demos completed.');return}const i=state.days.findIndex(x=>x.id===d.id);if(i>=0)state.days[i]=d;else state.days.push(d);resetDay();save()});
+$('dealForm').addEventListener('submit',e=>{e.preventDefault();const d={id:editingDeal||crypto.randomUUID(),date:$('dealDate').value,name:$('dealName').value.trim(),price:+$('dealPrice').value,tier:$('dealTier').value,status:$('dealStatus').value};if(!d.name||d.price<0)return;const i=state.deals.findIndex(x=>x.id===d.id);if(i>=0)state.deals[i]=d;else state.deals.push(d);resetDeal();save()});
+window.editDay=id=>{const d=state.days.find(x=>x.id===id);if(!d)return;editingDay=id;$('dailyFormTitle').textContent='Edit daily numbers';Object.entries({dDate:'date',dAppointments:'appointments',dDemos:'demos',dNoSales:'noSales',dSales:'sales',dCancels:'cancels',dReschedules:'reschedules',dNoShows:'noShows'}).forEach(([el,k])=>$(el).value=d[k]);$('dailyForm').scrollIntoView({behavior:'smooth'})};
+window.deleteDay=id=>{if(confirm('Delete this daily activity entry?')){state.days=state.days.filter(x=>x.id!==id);save()}};
+window.editDeal=id=>{const d=state.deals.find(x=>x.id===id);if(!d)return;editingDeal=id;$('dealFormTitle').textContent='Edit sale';$('dealDate').value=d.date;$('dealName').value=d.name;$('dealPrice').value=d.price;$('dealTier').value=d.tier;$('dealStatus').value=d.status;preview();$('dealForm').scrollIntoView({behavior:'smooth'})};
+window.deleteDeal=id=>{if(confirm('Delete this deal?')){state.deals=state.deals.filter(x=>x.id!==id);save()}};
+function preview(){const p=+$('dealPrice').value||0,r=rates[$('dealTier').value];$('commissionPreview').textContent=`Estimated commission: ${money2(p*r)} (${(r*100).toFixed(1)}% of ${money2(p)})`};
+$('dealPrice').addEventListener('input',preview);$('dealTier').addEventListener('change',preview);
+$('resetDaily').onclick=resetDay;$('resetDeal').onclick=resetDeal;
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='executive-edit-sales-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearData').onclick=()=>{if(confirm('Permanently delete all daily activity and deal entries stored in this browser? Export a backup first if you may need these records.')){state={days:[],deals:[]};save()}};
+load();render();preview();
+</script>
+</body>
+</html>
